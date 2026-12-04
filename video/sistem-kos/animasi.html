@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KosKu: video promo sistem kos</title>
+<style>
+:root { --teal:#0f8f87; --teal-d:#0b6b66; --ink:#16302e; --cream:#fbf7ef; --amber:#f2a33c; --orange:#e0792b; --blue:#3b82c4; --mint:#e0f2ec; --green:#2f9e6f; --line:#e4dfd2; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1280px; height:720px; overflow:hidden; background:#0b3b38; font-family:'Plus Jakarta Sans','Noto Sans','DejaVu Sans',sans-serif; color:var(--ink); }
+.scene { position:absolute; inset:0; opacity:0; overflow:hidden; }
+.light { background:var(--cream); }
+.dark { background:linear-gradient(135deg,#0b3b38 0%,#0f8f87 100%); color:#fff; }
+.abs { position:absolute; }
+.caption { position:absolute; left:0; right:0; bottom:34px; text-align:center; }
+.caption span { display:inline-block; background:var(--ink); color:#fff; font-weight:700; font-size:26px; padding:12px 28px; border-radius:99px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 30px rgba(22,48,46,.10); }
+.win { background:#fff; border-radius:18px; box-shadow:0 20px 60px rgba(22,48,46,.22); overflow:hidden; border:1px solid var(--line); }
+.win-bar { height:44px; background:#f1ece0; display:flex; align-items:center; gap:8px; padding:0 16px; }
+.win-bar i { width:12px; height:12px; border-radius:50%; background:#d6cfbd; display:block; }
+.win-bar b { margin-left:14px; font-size:14px; font-weight:600; color:#7a7566; background:#fff; padding:5px 16px; border-radius:99px; }
+.stat { position:absolute; top:70px; width:316px; height:120px; border-radius:16px; padding:18px 20px; }
+.stat p { font-size:15px; font-weight:600; opacity:.85; }
+.stat strong { display:block; white-space:nowrap; font-size:32px; font-weight:800; margin-top:6px; letter-spacing:-.02em; }
+.room { position:absolute; width:130px; height:88px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:26px; }
+.room small { font-size:13px; font-weight:600; opacity:.9; }
+.chip { display:inline-block; font-weight:800; font-size:18px; padding:6px 16px; border-radius:99px; }
+.bubble { position:absolute; left:16px; right:16px; padding:12px 14px; font-size:15px; line-height:1.4; border-radius:14px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Pembuka -->
+<section class="scene dark" id="s1">
+  <svg class="abs" id="bld" style="left:700px;top:120px" width="480" height="540" viewBox="0 0 480 540"></svg>
+  <div class="abs" style="left:90px;top:210px;width:600px">
+    <div id="t-logo" style="font-size:30px;font-weight:700;letter-spacing:.02em;color:#a8e6dc">Sistem Manajemen Kos</div>
+    <div id="t-title" style="font-size:110px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:8px">KosKu</div>
+    <div id="t-sub" style="font-size:30px;font-weight:500;line-height:1.4;margin-top:18px;color:#e5f6f2">Urus kos jadi rapi, cepat,<br>dan transparan.</div>
+  </div>
+</section>
+
+<!-- 2. Dashboard -->
+<section class="scene light" id="s2">
+  <div class="win abs" id="w2" style="left:120px;top:50px;width:1040px;height:540px">
+    <div class="win-bar"><i></i><i></i><i></i><b>kosku.app/dashboard</b></div>
+    <div class="abs" style="left:0;top:44px;width:1040px;height:496px">
+      <div class="abs" style="left:28px;top:14px;font-size:24px;font-weight:800">Ringkasan Desember</div>
+      <div class="stat" id="st1" style="left:28px;background:#e0f2ec;color:#0b6b66"><p>Kamar terisi</p><strong id="n1">0</strong></div>
+      <div class="stat" id="st2" style="left:358px;background:#e1edf8;color:#1f4e7a"><p>Pemasukan bulan ini</p><strong id="n2">0</strong></div>
+      <div class="stat" id="st3" style="left:688px;background:#fbe9d9;color:#8a4a12"><p>Tagihan jatuh tempo</p><strong id="n3">0</strong></div>
+      <div class="abs" style="left:28px;top:215px;font-size:18px;font-weight:700">Tingkat hunian 6 bulan terakhir</div>
+      <div class="abs" id="chart" style="left:28px;top:250px;width:600px;height:230px"></div>
+      <div class="abs card" style="left:660px;top:215px;width:350px;height:265px;padding:18px" id="newtn">
+        <div style="font-weight:800;font-size:18px;margin-bottom:10px">Penghuni baru</div>
+      </div>
+    </div>
+  </div>
+  <div class="caption" id="c2"><span>Pantau hunian dan pemasukan dalam satu layar</span></div>
+</section>
+
+<!-- 3. Peta kamar -->
+<section class="scene light" id="s3">
+  <div class="abs" style="left:90px;top:40px;font-size:34px;font-weight:800">Peta Kamar, Lantai 1 dan 2</div>
+  <div class="abs" id="rooms" style="left:90px;top:120px;width:720px;height:420px"></div>
+  <div class="abs" id="legend" style="left:90px;top:566px;font-size:18px;font-weight:600;display:flex;gap:26px">
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:#0f8f87;margin-right:8px;vertical-align:-2px"></i>Terisi</span>
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:#d9d4c4;margin-right:8px;vertical-align:-2px"></i>Kosong</span>
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:5px;background:#e0792b;margin-right:8px;vertical-align:-2px"></i>Jatuh tempo</span>
+  </div>
+  <div class="card abs" id="pop" style="left:850px;top:150px;width:350px;padding:24px;opacity:0">
+    <div style="font-size:15px;font-weight:700;color:#e0792b">Kamar 12</div>
+    <div style="font-size:28px;font-weight:800;margin:4px 0 14px">Dina Rahma</div>
+    <div style="font-size:16px;line-height:2;color:#3b4a49">Kontrak sampai 30 Jun 2027<br>Sewa Rp 1.700.000 per bulan<br>Listrik token terpisah</div>
+    <div class="chip" style="background:#fbe9d9;color:#8a4a12;margin-top:14px">Jatuh tempo 5 Des</div>
+  </div>
+  <svg class="abs" id="cur" width="34" height="34" viewBox="0 0 24 24" style="left:0;top:0;opacity:0"><path d="M4 3l16 7-7 2-2 7z" fill="#16302e" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div class="caption" id="c3"><span>Lihat status setiap kamar sekilas</span></div>
+</section>
+
+<!-- 4. Tagihan -->
+<section class="scene light" id="s4">
+  <div class="card abs" id="inv" style="left:110px;top:90px;width:560px;height:410px;padding:32px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:15px;font-weight:700;color:#5d6b6a">Tagihan Desember 2026</div>
+      <div id="chip" class="chip" style="background:#fbefc4;color:#8a6a00">Menunggu</div>
+    </div>
+    <div style="font-size:30px;font-weight:800;margin:18px 0 4px">Kamar 12, Dina Rahma</div>
+    <div style="font-size:16px;color:#5d6b6a">Jatuh tempo 5 Desember 2026</div>
+    <div style="margin-top:26px;font-size:18px;line-height:2.2">
+      <div style="display:flex;justify-content:space-between"><span>Sewa kamar</span><b>Rp 1.700.000</b></div>
+      <div style="display:flex;justify-content:space-between"><span>Listrik dan air</span><b>Rp 100.000</b></div>
+    </div>
+    <div style="border-top:2px dashed #e4dfd2;margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:18px;font-weight:700">Total</span><span style="font-size:38px;font-weight:800;color:#0b6b66">Rp 1.800.000</span>
+    </div>
+    <div id="ok" class="abs" style="right:34px;top:104px;width:78px;height:78px;opacity:0">
+      <svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="36" fill="#2f9e6f"/><path id="tick" d="M22 40l12 12 22-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg>
+    </div>
+    <div id="dots"></div>
+  </div>
+  <div class="abs" id="phone" style="left:790px;top:50px;width:340px;height:560px;border-radius:38px;background:#16302e;padding:12px">
+    <div style="width:100%;height:100%;border-radius:28px;background:#ece5dd;position:relative;overflow:hidden">
+      <div style="height:62px;background:#0f8f87;color:#fff;display:flex;align-items:center;padding:0 18px;font-weight:800;font-size:20px">KosKu Pengingat</div>
+      <div class="bubble" id="b1" style="top:84px;background:#fff">Halo Dina, tagihan kos Desember Rp 1.800.000 jatuh tempo 5 Des. Bayar lewat QRIS atau transfer ya.</div>
+      <div class="bubble" id="b2" style="top:226px;left:80px;background:#d8f3dc">Sudah transfer, kak.</div>
+      <div class="bubble" id="b3" style="top:300px;background:#fff">Pembayaran diterima. Terima kasih, Dina!</div>
+    </div>
+  </div>
+  <div class="caption" id="c4"><span>Tagihan dan pengingat jalan otomatis</span></div>
+</section>
+
+<!-- 5. Fitur -->
+<section class="scene light" id="s5">
+  <div class="abs" style="left:0;right:0;top:46px;text-align:center;font-size:42px;font-weight:800">Semua urusan kos, satu tempat</div>
+  <div id="feat"></div>
+  <div class="caption" id="c5"><span>Dibuat untuk pemilik kos dan penghuni</span></div>
+</section>
+
+<!-- 6. Penutup -->
+<section class="scene dark" id="s6">
+  <div class="abs" style="left:0;right:0;top:170px;text-align:center">
+    <div id="o-logo" style="display:inline-grid;place-items:center;width:110px;height:110px;border-radius:30px;background:#fff">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0f8f87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10M10 20v-5h4v5"/></svg>
+    </div>
+    <div id="o-title" style="font-size:96px;font-weight:800;letter-spacing:-.03em;margin-top:18px">KosKu</div>
+    <div id="o-sub" style="font-size:34px;font-weight:500;margin-top:8px;color:#e5f6f2">Urus kos jadi lebih tenang.</div>
+    <div id="o-btn" style="display:inline-block;margin-top:40px;background:#fff;color:#0b6b66;font-weight:800;font-size:30px;padding:16px 44px;border-radius:99px">kosku.app</div>
+  </div>
+</section>
+
+<script>
+const clamp = (x) => Math.max(0, Math.min(1, x))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const out = (x) => 1 - Math.pow(1 - x, 3)
+const back = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }
+const fmt = (n) => Math.round(n).toLocaleString('id-ID')
+const $ = (id) => document.getElementById(id)
+const tr = (el, x, y, s = 1) => { el.style.transform = `translate(${x}px,${y}px) scale(${s})` }
+
+// jadwal adegan [mulai, selesai]
+const SC = { s1: [0, 3.8], s2: [3.4, 8.8], s3: [8.4, 13.8], s4: [13.4, 18.8], s5: [18.4, 22.8], s6: [22.4, 25] }
+
+// ---- pembuka: gedung
+const bld = $('bld')
+let svg = ''
+for (let f = 0; f < 5; f++) {
+  const y = 440 - f * 88
+  svg += `<g id="fl${f}"><rect x="40" y="${y}" width="400" height="82" rx="8" fill="#fff" opacity=".96"/>`
+  for (let w = 0; w < 4; w++) svg += `<rect id="wd${f}_${w}" x="${68 + w * 92}" y="${y + 18}" width="58" height="46" rx="6" fill="#cfe6e2"/>`
+  svg += '</g>'
+}
+svg += `<g id="roof"><path d="M20 ${440 - 4 * 88 + 6} L240 ${440 - 4 * 88 - 90} L460 ${440 - 4 * 88 + 6}Z" fill="#f2a33c"/><text x="240" y="${440 - 4 * 88 - 22}" text-anchor="middle" font-size="34" font-weight="800" fill="#16302e">KOS</text></g>`
+svg += '<rect x="10" y="526" width="460" height="10" rx="5" fill="#0b3b38" opacity=".5"/>'
+bld.innerHTML = svg
+
+// ---- dashboard
+const chart = $('chart')
+const occ = [62, 70, 78, 84, 88, 90]
+const mon = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+chart.innerHTML = occ.map((v, i) => `<div class="abs" style="left:${i * 100 + 10}px;bottom:26px;width:62px;height:${v * 1.8}px;transform-origin:bottom"><div id="bar${i}" style="position:absolute;inset:0;border-radius:10px 10px 0 0;background:${i === 5 ? '#0f8f87' : '#9fd3cb'};transform-origin:bottom"></div><span class="abs" style="left:0;right:0;text-align:center;top:-24px;font-size:14px;font-weight:700">${v}%</span></div><div class="abs" style="left:${i * 100 + 10}px;bottom:0;width:62px;text-align:center;font-size:14px;font-weight:600;color:#5d6b6a">${mon[i]}</div>`).join('')
+const nt = [['Dina Rahma', 'Kamar 12'], ['Bagas Pratama', 'Kamar 7'], ['Sari Wulandari', 'Kamar 3']]
+const ntEl = nt.map(([n, r]) => { const d = document.createElement('div'); d.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e4dfd2;font-weight:600'; d.innerHTML = `<span>${n}</span><span style="color:#0b6b66;font-weight:800">${r}</span>`; $('newtn').appendChild(d); return d })
+
+// ---- peta kamar
+const status = 'tttktoktkttotkttkttk'.split('') // t terisi, k kosong, o jatuh tempo
+const roomEls = []
+for (let i = 0; i < 20; i++) {
+  const c = i % 5, r = Math.floor(i / 5)
+  const d = document.createElement('div')
+  d.className = 'room'
+  const st = i === 11 ? 'o' : status[i]
+  d.dataset.st = st
+  d.style.cssText = `left:${c * 144}px;top:${r * 102}px;background:${st === 't' ? '#0f8f87' : st === 'o' ? '#e0792b' : '#d9d4c4'};color:${st === 'k' ? '#5d6b6a' : '#fff'}`
+  d.innerHTML = `${i + 1}<small>${st === 't' ? 'Terisi' : st === 'o' ? 'Jatuh tempo' : 'Kosong'}</small>`
+  $('rooms').appendChild(d); roomEls.push(d)
+}
+
+// ---- fitur
+const feats = [
+  ['Data penghuni dan kontrak', 'Identitas, masa sewa, dan deposit tersimpan rapi.', '#e0f2ec', '#0b6b66', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 4-6 8-6s8 2 8 6'],
+  ['Tagihan otomatis tiap bulan', 'Dibuat sendiri, lengkap dengan pengingat.', '#e1edf8', '#1f4e7a', 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6'],
+  ['Keluhan dan perawatan', 'Penghuni lapor, pemilik pantau sampai beres.', '#fbe9d9', '#8a4a12', 'M14 6l4 4-9 9H5v-4l9-9zM13 7l4 4'],
+  ['Laporan keuangan', 'Pemasukan dan tunggakan terlihat jelas.', '#dff0e6', '#1d5a43', 'M4 20V10M10 20V4M16 20v-7M21 20H3'],
+]
+feats.forEach(([t, s, bg, fg, p], i) => {
+  const d = document.createElement('div')
+  d.className = 'card abs'; d.id = 'f' + i
+  d.style.cssText = `left:${100 + (i % 2) * 540}px;top:${140 + Math.floor(i / 2) * 200}px;width:500px;height:170px;padding:26px;display:flex;gap:22px;align-items:center`
+  d.innerHTML = `<div style="flex:none;width:84px;height:84px;border-radius:22px;background:${bg};color:${fg};display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></div><div><div style="font-size:26px;font-weight:800;line-height:1.25">${t}</div><div style="font-size:18px;color:#5d6b6a;margin-top:6px;line-height:1.4">${s}</div></div>`
+  $('feat').appendChild(d)
+})
+
+// ---- konfeti
+const dots = $('dots')
+const cols = ['#2f9e6f', '#f2a33c', '#3b82c4', '#e0792b', '#0f8f87']
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement('i')
+  d.style.cssText = `position:absolute;right:73px;top:143px;width:12px;height:12px;border-radius:${i % 2 ? '50%' : '3px'};background:${cols[i % 5]};opacity:0`
+  dots.appendChild(d)
+}
+
+function render(t) {
+  // visibilitas adegan
+  for (const [id, [a, b]] of Object.entries(SC)) {
+    const el = $(id)
+    const fadeIn = seg(t, a, a + 0.4), fadeOut = 1 - seg(t, b - 0.4, b)
+    el.style.opacity = t < a || t > b ? 0 : Math.min(fadeIn, id === 's6' ? 1 : fadeOut)
+  }
+
+  // 1
+  { const u = t - SC.s1[0]
+    for (let f = 0; f < 5; f++) { const p = out(seg(u, 0.2 + f * 0.18, 0.8 + f * 0.18)); const g = $('fl' + f); g.style.opacity = p; g.style.transform = `translateY(${(1 - p) * 70}px)` }
+    const rp = back(seg(u, 1.3, 1.9)); $('roof').style.opacity = seg(u, 1.3, 1.6); $('roof').style.transform = `translateY(${(1 - rp) * -50}px)`
+    for (let f = 0; f < 5; f++) for (let w = 0; w < 4; w++) { const lit = seg(u, 1.6 + (f * 4 + w) * 0.05, 1.8 + (f * 4 + w) * 0.05); $(`wd${f}_${w}`).setAttribute('fill', lit > 0.5 ? '#f2a33c' : '#cfe6e2') }
+    const p1 = out(seg(u, 0.3, 1.0)); $('t-title').style.opacity = p1; tr($('t-title'), 0, (1 - p1) * 40)
+    $('t-logo').style.opacity = seg(u, 0.1, 0.6)
+    const p2 = out(seg(u, 1.0, 1.7)); $('t-sub').style.opacity = p2; tr($('t-sub'), 0, (1 - p2) * 24) }
+
+  // 2
+  { const u = t - SC.s2[0]
+    const p = out(seg(u, 0, 0.7)); $('w2').style.opacity = p; tr($('w2'), 0, (1 - p) * 50)
+    const c = out(seg(u, 0.7, 2.2))
+    $('n1').textContent = `${fmt(18 * c)} / 20`; $('n2').textContent = 'Rp ' + fmt(36000000 * c); $('n3').textContent = fmt(3 * c)
+    ;['st1', 'st2', 'st3'].forEach((id, i) => { const q = back(seg(u, 0.4 + i * 0.15, 0.9 + i * 0.15)); $(id).style.opacity = seg(u, 0.4 + i * 0.15, 0.7 + i * 0.15); tr($(id), 0, (1 - q) * 30) })
+    for (let i = 0; i < 6; i++) $('bar' + i).style.transform = `scaleY(${out(seg(u, 1.4 + i * 0.18, 2.4 + i * 0.18))})`
+    ntEl.forEach((d, i) => { const q = out(seg(u, 2.4 + i * 0.25, 3.0 + i * 0.25)); d.style.opacity = q; tr(d, (1 - q) * 40, 0) })
+    const cp = out(seg(u, 0.9, 1.5)); $('c2').style.opacity = cp; tr($('c2'), 0, (1 - cp) * 20) }
+
+  // 3
+  { const u = t - SC.s3[0]
+    roomEls.forEach((d, i) => { const q = back(seg(u, 0.2 + i * 0.05, 0.6 + i * 0.05)); d.style.opacity = seg(u, 0.2 + i * 0.05, 0.4 + i * 0.05); const hl = i === 11 ? 1 + 0.1 * out(seg(u, 2.8, 3.2)) : 1; const left = (i % 5) * 144, top = Math.floor(i / 5) * 102; d.style.transform = `scale(${q * hl})`; d.style.boxShadow = i === 11 && u > 2.8 ? '0 0 0 5px #fff, 0 0 0 9px #e0792b' : 'none'; d.style.zIndex = i === 11 ? 2 : 1; d.style.left = left + 'px'; d.style.top = top + 'px' })
+    const cur = $('cur'); const k = out(seg(u, 1.6, 2.9)); cur.style.opacity = seg(u, 1.5, 1.8) * (1 - seg(u, 4.0, 4.4))
+    // pusat kamar 12: kolom 1, baris 2 -> x=90+144+65, y=120+204+44
+    const tx = 90 + 144 + 70, ty = 120 + 204 + 50
+    cur.style.left = (60 + (tx - 60) * k) + 'px'; cur.style.top = (640 + (ty - 640) * k) + 'px'
+    const pp = back(seg(u, 3.1, 3.7)); $('pop').style.opacity = seg(u, 3.1, 3.4); tr($('pop'), (1 - pp) * 50, 0)
+    const cp = out(seg(u, 0.6, 1.2)); $('c3').style.opacity = cp; tr($('c3'), 0, (1 - cp) * 20) }
+
+  // 4
+  { const u = t - SC.s4[0]
+    const p = out(seg(u, 0, 0.7)); $('inv').style.opacity = p; tr($('inv'), (1 - p) * -60, 0)
+    const ph = out(seg(u, 0.2, 0.9)); $('phone').style.opacity = ph; tr($('phone'), (1 - ph) * 60, 0)
+    ;[['b1', 0.9], ['b2', 1.9], ['b3', 2.8]].forEach(([id, s]) => { const q = back(seg(u, s, s + 0.4)); $(id).style.opacity = seg(u, s, s + 0.2); tr($(id), 0, (1 - q) * 20) })
+    const paid = u >= 2.6
+    const chip = $('chip'); chip.textContent = paid ? 'Lunas' : 'Menunggu'; chip.style.background = paid ? '#d8f0e3' : '#fbefc4'; chip.style.color = paid ? '#1d5a43' : '#8a6a00'
+    const ok = $('ok'); const q = back(seg(u, 2.6, 3.1)); ok.style.opacity = seg(u, 2.6, 2.8); ok.style.transform = `scale(${q})`
+    $('tick').setAttribute('stroke-dashoffset', String(70 * (1 - seg(u, 2.8, 3.3))))
+    Array.from($('dots').children).forEach((d, i) => { const a = (i / 18) * Math.PI * 2, s = seg(u, 2.7, 3.7), r = 20 + out(s) * (60 + (i % 3) * 25); d.style.opacity = s > 0 && s < 1 ? 1 - s * s : 0; d.style.transform = `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + s * 30}px)` })
+    const cp = out(seg(u, 0.9, 1.5)); $('c4').style.opacity = cp; tr($('c4'), 0, (1 - cp) * 20) }
+
+  // 5
+  { const u = t - SC.s5[0]
+    feats.forEach((_, i) => { const q = back(seg(u, 0.3 + i * 0.3, 0.9 + i * 0.3)); const d = $('f' + i); d.style.opacity = seg(u, 0.3 + i * 0.3, 0.6 + i * 0.3); tr(d, 0, (1 - q) * 40, 0.92 + 0.08 * q) })
+    const cp = out(seg(u, 1.8, 2.4)); $('c5').style.opacity = cp; tr($('c5'), 0, (1 - cp) * 20) }
+
+  // 6
+  { const u = t - SC.s6[0]
+    const a = back(seg(u, 0, 0.7)); $('o-logo').style.opacity = seg(u, 0, 0.3); tr($('o-logo'), 0, 0, a)
+    const b = out(seg(u, 0.3, 0.9)); $('o-title').style.opacity = b; tr($('o-title'), 0, (1 - b) * 30)
+    const c = out(seg(u, 0.7, 1.3)); $('o-sub').style.opacity = c; tr($('o-sub'), 0, (1 - c) * 20)
+    const d = back(seg(u, 1.1, 1.6)); $('o-btn').style.opacity = seg(u, 1.1, 1.3); tr($('o-btn'), 0, 0, d * (1 + 0.03 * Math.sin(u * 6))) }
+}
+window.render = render
+render(0)
+</script>
+</body>
+</html>
